@@ -126,6 +126,7 @@ const runDuplicateTests = async () => {
 
   let passedTests = 0;
   let totalTests = 0;
+  let testDevice1, testDevice2;
 
   // Clean up any existing test data first
   await cleanupTestData();
@@ -135,8 +136,8 @@ const runDuplicateTests = async () => {
 
   if (authToken) {
     // Generate test devices
-    const testDevice1 = generateTestDevice(1);
-    const testDevice2 = generateTestDevice(2);
+    testDevice1 = generateTestDevice(1);
+    testDevice2 = generateTestDevice(2);
 
     // Try to create initial device (might fail if already exists from previous runs)
     totalTests++;
