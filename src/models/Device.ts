@@ -47,14 +47,12 @@ const deviceSchema = new Schema<IDevice>({
   collection: 'devices'
 });
 
-deviceSchema.pre('save', function(next) {
+deviceSchema.pre('save', async function() {
   this.updated_at = new Date();
-  next();
 });
 
-deviceSchema.pre(['updateOne', 'updateMany', 'findOneAndUpdate'], function(next) {
+deviceSchema.pre(['updateOne', 'updateMany', 'findOneAndUpdate'], async function() {
   this.set({ updated_at: new Date() });
-  next();
 });
 
 export const Device = mongoose.model<IDevice>('Device', deviceSchema);

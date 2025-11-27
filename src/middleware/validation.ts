@@ -146,3 +146,118 @@ export const roomUpdateSchema = {
     maxLength: 50
   }
 };
+
+// User validation schemas
+export const createUserSchema = {
+  role: {
+    required: true,
+    type: 'string',
+    validate: (value: string) => ['student', 'faculty'].includes(value),
+    message: 'role must be either student or faculty'
+  },
+  card_id: {
+    required: true,
+    type: 'string',
+    minLength: 1,
+    maxLength: 50
+  },
+  name: {
+    required: true,
+    type: 'string',
+    minLength: 1,
+    maxLength: 100
+  },
+  password: {
+    required: true,
+    type: 'string',
+    minLength: 6,
+    maxLength: 100
+  },
+  email: {
+    required: false,
+    type: 'string',
+    pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+    message: 'email must be a valid email address'
+  },
+  // Student fields
+  student_id: {
+    required: false,
+    type: 'string',
+    minLength: 1,
+    maxLength: 50
+  },
+  course: {
+    required: false,
+    type: 'string',
+    minLength: 1,
+    maxLength: 100
+  },
+  year_level: {
+    required: false,
+    type: 'string',
+    minLength: 1,
+    maxLength: 20
+  },
+  // Faculty fields
+  faculty_id: {
+    required: false,
+    type: 'string',
+    minLength: 1,
+    maxLength: 50
+  },
+  department: {
+    required: false,
+    type: 'string',
+    minLength: 1,
+    maxLength: 100
+  }
+};
+
+export const updateUserSchema = {
+  name: {
+    required: false,
+    type: 'string',
+    minLength: 1,
+    maxLength: 100
+  },
+  email: {
+    required: false,
+    type: 'string',
+    pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+    message: 'email must be a valid email address'
+  },
+  active: {
+    required: false,
+    type: 'boolean'
+  },
+  password: {
+    required: false,
+    type: 'string',
+    minLength: 6,
+    maxLength: 100
+  },
+  // Student fields
+  course: {
+    required: false,
+    type: 'string',
+    minLength: 1,
+    maxLength: 100
+  },
+  year_level: {
+    required: false,
+    type: 'string',
+    minLength: 1,
+    maxLength: 20
+  },
+  // Faculty fields
+  department: {
+    required: false,
+    type: 'string',
+    minLength: 1,
+    maxLength: 100
+  },
+  clearance: {
+    required: false,
+    type: 'boolean'
+  }
+};

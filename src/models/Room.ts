@@ -40,14 +40,12 @@ const roomSchema = new Schema<IRoom>({
   collection: 'rooms'
 });
 
-roomSchema.pre('save', function(next) {
+roomSchema.pre('save', async function() {
   this.updated_at = new Date();
-  next();
 });
 
-roomSchema.pre(['updateOne', 'updateMany', 'findOneAndUpdate'], function(next) {
+roomSchema.pre(['updateOne', 'updateMany', 'findOneAndUpdate'], async function() {
   this.set({ updated_at: new Date() });
-  next();
 });
 
 export const Room = mongoose.model<IRoom>('Room', roomSchema);

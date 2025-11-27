@@ -151,7 +151,7 @@ const userSchema = new Schema<IUser>({
   collection: 'users'
 });
 
-userSchema.pre('save', async function(next) {
+userSchema.pre('save', async function() {
   // Update updated_at timestamp
   this.updated_at = new Date();
 
@@ -161,16 +161,13 @@ userSchema.pre('save', async function(next) {
       const salt = await bcrypt.genSalt(12);
       this.password = await bcrypt.hash(this.password, salt);
     } catch (error) {
-      return next(error as Error);
+      throw error;
     }
   }
-
-  next();
 });
 
-userSchema.pre(['updateOne', 'updateMany', 'findOneAndUpdate'], function(next) {
+userSchema.pre(['updateOne', 'updateMany', 'findOneAndUpdate'], async function() {
   this.set({ updated_at: new Date() });
-  next();
 });
 
 userSchema.methods.comparePassword = async function(candidatePassword: string): Promise<boolean> {

@@ -8,6 +8,7 @@ import authRoutes from './routes/auth';
 import testRoutes from './routes/test';
 import deviceRoutes from './routes/devices';
 import roomRoutes from './routes/rooms';
+import userRoutes from './routes/users';
 import { apiLimiter } from './middleware/rateLimiter';
 
 dotenv.config();
@@ -47,6 +48,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/test', testRoutes);
 app.use('/api/devices', deviceRoutes);
 app.use('/api/rooms', roomRoutes);
+app.use('/api/users', userRoutes);
 
 // Global error handler - catches any errors not handled by routes
 app.use((err: any, req: express.Request, res: express.Response, next: express.NextFunction) => {
