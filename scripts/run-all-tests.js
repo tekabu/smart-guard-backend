@@ -1,6 +1,9 @@
-const { runTests } = require('./test-api');
-const { runDuplicateTests } = require('./test-duplicates');
 const { connectDB } = require('./test-db');
+const { runHealthTests } = require('./test-health');
+const { runLoginTests } = require('./test-login');
+const { runDeviceTests } = require('./test-devices');
+const { runRoomTests } = require('./test-rooms');
+const { runUserTests } = require('./test-users');
 
 // Colors for console output
 const colors = {
@@ -22,51 +25,35 @@ const runAllTests = async () => {
   
   const results = {
     database: { passed: false, name: 'Database Connection' },
-    api: { passed: false, name: 'API Functionality' },
-    duplicates: { passed: false, name: 'Duplicate Prevention' }
+    health: { passed: false, name: 'API Health' },
+    login: { passed: false, name: 'Authentication' },
+    users: { passed: false, name: 'User Management' },
+    devices: { passed: false, name: 'Device Management' },
+    rooms: { passed: false, name: 'Room Management' }
   };
 
-  // 1. Database Connection Test
-  log('\n📊 Phase 1: Database Connection Test', 'blue');
-  try {
-    results.database.passed = await connectDB();
-    if (results.database.passed) {
-      log('✅ Database connection test passed', 'green');
-    } else {
-      log('❌ Database connection test failed', 'red');
+  const runTestPhase = async (phase, name, testFn) => {
+    log(`\n📊 Phase: ${name}`, 'blue');
+    try {
+      const success = await testFn();
+      results[phase].passed = success;
+      if (success) {
+        log(`✅ ${name} tests passed`, 'green');
+      } else {
+        log(`❌ ${name} tests failed`, 'red');
+      }
+    } catch (error) {
+      log(`❌ ${name} tests error: ${error.message}`, 'red');
+      results[phase].passed = false;
     }
-  } catch (error) {
-    log(`❌ Database test error: ${error.message}`, 'red');
-    results.database.passed = false;
-  }
-
-  // 2. API Functionality Tests
-  log('\n🚀 Phase 2: API Functionality Tests', 'blue');
-  try {
-    results.api.passed = await runTests();
-    if (results.api.passed) {
-      log('✅ API functionality tests passed', 'green');
-    } else {
-      log('❌ API functionality tests failed', 'red');
-    }
-  } catch (error) {
-    log(`❌ API tests error: ${error.message}`, 'red');
-    results.api.passed = false;
-  }
-
-  // 3. Duplicate Prevention Tests
-  log('\n🚫 Phase 3: Duplicate Prevention Tests', 'blue');
-  try {
-    results.duplicates.passed = await runDuplicateTests();
-    if (results.duplicates.passed) {
-      log('✅ Duplicate prevention tests passed', 'green');
-    } else {
-      log('❌ Duplicate prevention tests failed', 'red');
-    }
-  } catch (error) {
-    log(`❌ Duplicate tests error: ${error.message}`, 'red');
-    results.duplicates.passed = false;
-  }
+  };
+  
+  await runTestPhase('database', 'Database Connection', connectDB);
+  await runTestPhase('health', 'API Health', runHealthTests);
+  await runTestPhase('login', 'Authentication', runLoginTests);
+  await runTestPhase('users', 'User Management', runUserTests);
+  await runTestPhase('devices', 'Device Management', runDeviceTests);
+  await runTestPhase('rooms', 'Room Management', runRoomTests);
 
   // Final Summary
   log('\n📋 FINAL TEST RESULTS', 'cyan');
@@ -94,16 +81,6 @@ const runAllTests = async () => {
   } else {
     log('\n⚠️  SOME TESTS FAILED!', 'yellow');
     log('🔧 Please review the failed tests and fix issues before deployment.', 'yellow');
-    
-    if (!results.database.passed) {
-      log('💡 Check MongoDB connection and configuration.', 'yellow');
-    }
-    if (!results.api.passed) {
-      log('💡 Review API endpoints and ensure backend server is running.', 'yellow');
-    }
-    if (!results.duplicates.passed) {
-      log('💡 Check duplicate validation logic in the backend.', 'yellow');
-    }
   }
 
   return passedCount === totalCount;
