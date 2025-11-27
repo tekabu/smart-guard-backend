@@ -25,8 +25,9 @@ const testResult = (testName, success, details = '') => {
 
 // Global authentication token storage
 let authToken = null;
+let adminAuthToken = null;
 
-const makeRequest = async (method, endpoint, data = null, expectedStatus = 200, useAuth = false) => {
+const makeRequest = async (method, endpoint, data = null, expectedStatus = 200, useAuth = false, useAdminAuth = false) => {
   try {
     const config = {
       method,
@@ -38,6 +39,10 @@ const makeRequest = async (method, endpoint, data = null, expectedStatus = 200, 
 
     if (useAuth && authToken) {
       config.headers['Authorization'] = `Bearer ${authToken}`;
+    }
+
+    if (useAdminAuth && adminAuthToken) {
+      config.headers['Authorization'] = `Bearer ${adminAuthToken}`;
     }
 
     if (data) {
@@ -59,7 +64,7 @@ const getAuth = async () => {
     return authToken;
   }
   
-  log('\n🔐 Authenticating with backend...', 'yellow');
+  log('\n🔐 Authenticating with backend as faculty...', 'yellow');
 
   try {
     const loginResponse = await axios({
@@ -74,15 +79,48 @@ const getAuth = async () => {
 
     if (loginResponse.data.success && loginResponse.data.token) {
       authToken = loginResponse.data.token;
-      log('✅ Authentication successful!', 'green');
+      log('✅ Faculty Authentication successful!', 'green');
       return authToken;
     } else {
-      log('❌ Authentication failed', 'red');
+      log('❌ Faculty Authentication failed', 'red');
       log(`Error: ${loginResponse.data.message || 'Unknown error'}`, 'red');
       return null;
     }
   } catch (error) {
-    log(`❌ Authentication error: ${error.message}`, 'red');
+    log(`❌ Faculty Authentication error: ${error.message}`, 'red');
+    return null;
+  }
+};
+
+const getAdminAuth = async () => {
+  if (adminAuthToken) {
+    return adminAuthToken;
+  }
+
+  log('\n🔐 Authenticating with backend as admin...', 'yellow');
+
+  try {
+    const loginResponse = await axios({
+      method: 'POST',
+      url: `${BASE_URL}/api/auth/login`,
+      data: {
+        login_id: 'ADM002',  // Use the newly created admin user that has the faculty_id field
+        password: 'admin123'
+      },
+      headers: { 'Content-Type': 'application/json' }
+    });
+
+    if (loginResponse.data.success && loginResponse.data.token) {
+      adminAuthToken = loginResponse.data.token;
+      log('✅ Admin Authentication successful!', 'green');
+      return adminAuthToken;
+    } else {
+      log('❌ Admin Authentication failed', 'red');
+      log(`Error: ${loginResponse.data.message || 'Unknown error'}`, 'red');
+      return null;
+    }
+  } catch (error) {
+    log(`❌ Admin Authentication error: ${error.message}`, 'red');
     return null;
   }
 };
@@ -96,5 +134,6 @@ module.exports = {
   testResult,
   makeRequest,
   getAuth,
+  getAdminAuth,
   setAuthToken
 };

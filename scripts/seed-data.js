@@ -203,6 +203,27 @@ const seedData = async () => {
         log(`   ❌ Failed to create subject ${subject.subject}: ${result.data.message}`, 'red');
       }
     }
+
+    // Seed Admin User
+    log('\n 👑 Seeding Admin User', 'blue');
+    totalCount++;
+    const adminUser = {
+      role: 'admin',
+      card_id: 'ADMIN001',
+      name: 'Administrator',
+      password: 'admin123',
+      email: 'admin@example.com',
+      faculty_id: 'ADM001', // Use faculty_id to allow login since auth only checks faculty_id/student_id
+      department: 'Administration'
+    };
+
+    const adminResult = await makeRequest('POST', '/api/users', adminUser, 201, true);
+    if (adminResult.success || (adminResult.status === 400 && adminResult.data.message.includes('already exists'))) {
+      log(`   ✅ Admin user ADM001 - Administrator`, 'green');
+      successCount++;
+    } else {
+      log(`   ❌ Failed to create admin user: ${adminResult.data.message}`, 'red');
+    }
   } else {
     log('⚠️ Authentication failed, skipping seeding', 'yellow');
     return false;

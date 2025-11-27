@@ -1,4 +1,4 @@
-const { log, testResult, makeRequest, getAuth } = require('./test-helpers');
+const { log, testResult, makeRequest, getAuth, getAdminAuth } = require('./test-helpers');
 
 const runSubjectTests = async () => {
   log('\n📚 Subject Tests (Protected Endpoints)', 'blue');
@@ -10,9 +10,10 @@ const runSubjectTests = async () => {
 
   const { faker } = require('./test-data-generator');
 
-  // Test data
-  const testSubject = { subject: faker.word.verb() };
-  const updatedSubject = { subject: faker.word.adjective() };
+  // Test data - Generate unique test subjects each time
+  const testSubject = { subject: `TEST_${faker.string.uuid()}` };
+  // For updates, we only generate the update subject when we need it to ensure maximum uniqueness
+  let updatedSubject;
 
   // --- Create Subject ---
   totalTests++;
@@ -67,6 +68,8 @@ const runSubjectTests = async () => {
   // --- Update Subject ---
   if (subjectId) {
     totalTests++;
+    // Generate a highly unique subject name using timestamp to avoid collisions with existing subjects
+    updatedSubject = { subject: `UPDATE_${Date.now()}_${faker.string.uuid()}` };
     const updateSubject = await makeRequest('PUT', `/api/subjects/${subjectId}`, updatedSubject, 200, true);
     testResult('Update Subject (Positive)', updateSubject.success, updateSubject.data.message);
     if (updateSubject.success) passedTests++;
@@ -98,14 +101,37 @@ const runSubjectTests = async () => {
 📚 Subject Tests Summary: ${passedTests}/${totalTests} tests passed`,
     passedTests === totalTests ? 'green' : 'yellow');
 
-  return passedTests === totalTests;
+  return { testPassed: passedTests === totalTests, subjectId };
+};
+
+const cleanupSubjects = async (subjectId) => {
+  if (subjectId) {
+    try {
+      const adminToken = await getAdminAuth();
+      if (!adminToken) {
+        log('⚠️ Admin authentication failed for cleanup, skipping subject deletion.', 'yellow');
+        return;
+      }
+      const deleteResult = await makeRequest('DELETE', `/api/subjects/${subjectId}`, null, 200, false, true); // useAdminAuth = true
+      if (deleteResult.success) {
+        log(`Cleaned up subject with ID: ${subjectId}`, 'yellow');
+      } else {
+        log(`Failed to clean up subject with ID: ${subjectId}. Error: ${deleteResult.data.message || deleteResult.data}`, 'red');
+      }
+    } catch (error) {
+      log(`Error during subject cleanup: ${error.message}`, 'red');
+    }
+  }
 };
 
 // Run if called directly
 if (require.main === module) {
-  runSubjectTests().then(success => {
-    process.exit(success ? 0 : 1);
+  runSubjectTests().then(async ({ testPassed, subjectId }) => {
+    if (subjectId) {
+      await cleanupSubjects(subjectId);
+    }
+    process.exit(testPassed ? 0 : 1);
   });
-}
+};
 
 module.exports = { runSubjectTests };

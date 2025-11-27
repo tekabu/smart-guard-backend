@@ -171,23 +171,23 @@ router.post('/', authenticateToken, requireRole(['faculty', 'admin']), validateB
       }
     }
 
-    // Check if faculty_id already exists (if provided and role is faculty)
-    if (role === 'faculty' && faculty_id) {
+    // Check if faculty_id already exists (if provided and role is faculty or admin)
+    if ((role === 'faculty' || role === 'admin') && faculty_id) {
       const existingFaculty = await User.findOne({ faculty_id });
       if (existingFaculty) {
         return res.status(400).json({
           success: false,
-          message: 'Faculty with this faculty_id already exists',
+          message: 'User with this faculty_id already exists',
           code: 'DUPLICATE_FACULTY_ID'
         });
       }
     }
 
     // Validate required fields based on role
-    if (role === 'faculty' && !department) {
+    if ((role === 'faculty' || role === 'admin') && !department) {
       return res.status(400).json({
         success: false,
-        message: 'department is required for faculty users',
+        message: 'department is required for faculty and admin users',
         code: 'VALIDATION_ERROR'
       });
     }
@@ -209,7 +209,7 @@ router.post('/', authenticateToken, requireRole(['faculty', 'admin']), validateB
       if (student_id) userData.student_id = student_id;
       if (course) userData.course = course;
       if (year_level) userData.year_level = year_level;
-    } else if (role === 'faculty') {
+    } else if (role === 'faculty' || role === 'admin') {  // Allow admin users to have faculty_id
       userData.department = department;
       if (faculty_id) userData.faculty_id = faculty_id;
     }

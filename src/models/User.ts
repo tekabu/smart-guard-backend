@@ -2,7 +2,7 @@ import mongoose, { Document, Schema } from 'mongoose';
 import bcrypt from 'bcryptjs';
 
 export interface IUser extends Document {
-  role: 'student' | 'faculty';
+  role: 'student' | 'faculty' | 'admin';
   card_id: string;
   name: string;
   email?: string;
@@ -33,10 +33,10 @@ export interface IUser extends Document {
 }
 
 const userSchema = new Schema<IUser>({
-  role: { 
-    type: String, 
-    required: true, 
-    enum: ['student', 'faculty'],
+  role: {
+    type: String,
+    required: true,
+    enum: ['student', 'faculty', 'admin'],
     index: true
   },
   card_id: {

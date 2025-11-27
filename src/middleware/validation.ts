@@ -152,8 +152,8 @@ export const createUserSchema = {
   role: {
     required: true,
     type: 'string',
-    validate: (value: string) => ['student', 'faculty'].includes(value),
-    message: 'role must be either student or faculty'
+    validate: (value: string) => ['student', 'faculty', 'admin'].includes(value),
+    message: 'role must be either student, faculty, or admin'
   },
   card_id: {
     required: true,
