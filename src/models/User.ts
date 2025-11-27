@@ -148,7 +148,8 @@ const userSchema = new Schema<IUser>({
   }
 }, {
   timestamps: false,
-  collection: 'users'
+  collection: 'users',
+  versionKey: false
 });
 
 userSchema.pre('save', async function() {

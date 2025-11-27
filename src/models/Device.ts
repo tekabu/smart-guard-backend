@@ -44,7 +44,8 @@ const deviceSchema = new Schema<IDevice>({
   }
 }, {
   timestamps: false,
-  collection: 'devices'
+  collection: 'devices',
+  versionKey: false
 });
 
 deviceSchema.pre('save', async function() {

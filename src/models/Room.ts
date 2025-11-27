@@ -37,7 +37,8 @@ const roomSchema = new Schema<IRoom>({
   }
 }, {
   timestamps: false,
-  collection: 'rooms'
+  collection: 'rooms',
+  versionKey: false
 });
 
 roomSchema.pre('save', async function() {
