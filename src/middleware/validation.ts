@@ -261,3 +261,21 @@ export const updateUserSchema = {
     type: 'boolean'
   }
 };
+
+export const createSubjectSchema = {
+  subject: {
+    required: true,
+    type: 'string',
+    minLength: 1,
+    maxLength: 100,
+  },
+};
+
+export const updateSubjectSchema = {
+  subject: {
+    required: true,
+    type: 'string',
+    minLength: 1,
+    maxLength: 100,
+  },
+};

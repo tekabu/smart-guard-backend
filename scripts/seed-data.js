@@ -6,7 +6,8 @@ const {
   generateDevices, 
   generateRooms,
   generateTestStudent,
-  generateTestFaculty
+  generateTestFaculty,
+  generateSubject
 } = require('./test-data-generator');
 
 const BASE_URL = 'http://localhost:3001';
@@ -180,6 +181,26 @@ const seedData = async () => {
         successCount++;
       } else {
         log(`   ❌ Failed to create faculty ${prof.faculty_id}: ${result.data.message}`, 'red');
+      }
+    }
+
+    // Seed Subjects
+    log('\n📚 Seeding Subjects', 'blue');
+
+    const subjects = [
+      generateSubject(1),
+      generateSubject(2),
+      generateSubject(3),
+    ];
+
+    for (const subject of subjects) {
+      totalCount++;
+      const result = await makeRequest('POST', '/api/subjects', subject, 201, true);
+      if (result.success || result.status === 400) { // 400 means already exists
+        log(`   ✅ Subject ${subject.subject}`, 'green');
+        successCount++;
+      } else {
+        log(`   ❌ Failed to create subject ${subject.subject}: ${result.data.message}`, 'red');
       }
     }
   } else {

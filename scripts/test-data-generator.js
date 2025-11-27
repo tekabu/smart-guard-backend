@@ -201,6 +201,12 @@ const generateTestRoom = (deviceId, index = 1) => {
   });
 };
 
+const generateSubject = (index = 1) => {
+  return {
+    subject: `Test Subject ${index}`,
+  };
+};
+
 // Utility function to display generated data
 const displayGeneratedData = (data, type) => {
   log(`\n📊 Generated ${type} Data:`, 'cyan');
@@ -239,6 +245,7 @@ module.exports = {
   generateTestFaculty,
   generateTestDevice,
   generateTestRoom,
+  generateSubject,
   
   // Utilities
   generateStudentId,

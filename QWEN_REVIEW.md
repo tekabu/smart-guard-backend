@@ -55,6 +55,7 @@
 - Inconsistent error handling across routes
 - Weak password requirements (only 6+ characters required)
 - Possible N+1 query issues in routes beyond the main rooms endpoint
+- Missing import statement in index.ts causing runtime error when referencing subjectsRoutes
 
 ### Medium Priority
 - Missing comprehensive input sanitization beyond basic validation
