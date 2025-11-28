@@ -5,6 +5,7 @@ const { runDeviceTests } = require('./test-devices');
 const { runRoomTests } = require('./test-rooms');
 const { runUserTests } = require('./test-users');
 const { runSubjectTests } = require('./test-subjects');
+const { runScheduleTests } = require('./test-schedules');
 
 // Colors for console output
 const colors = {
@@ -31,7 +32,8 @@ const runAllTests = async () => {
     users: { passed: false, name: 'User Management' },
     devices: { passed: false, name: 'Device Management' },
     rooms: { passed: false, name: 'Room Management' },
-    subjects: { passed: false, name: 'Subject Management' }
+    subjects: { passed: false, name: 'Subject Management' },
+    schedules: { passed: false, name: 'Schedule Management' }
   };
 
   const runTestPhase = async (phase, name, testFn) => {
@@ -57,6 +59,7 @@ const runAllTests = async () => {
   await runTestPhase('devices', 'Device Management', runDeviceTests);
   await runTestPhase('rooms', 'Room Management', runRoomTests);
   await runTestPhase('subjects', 'Subject Management', runSubjectTests);
+  await runTestPhase('schedules', 'Schedule Management', runScheduleTests);
 
   // Final Summary
   log('\n📋 FINAL TEST RESULTS', 'cyan');

@@ -279,3 +279,85 @@ export const updateSubjectSchema = {
     maxLength: 100,
   },
 };
+
+export const createScheduleSchema = {
+  subject_id: {
+    required: true,
+    type: 'string',
+    minLength: 1,
+    maxLength: 50,
+  },
+  faculty_id: {
+    required: true,
+    type: 'string',
+    minLength: 1,
+    maxLength: 50,
+  },
+  room_id: {
+    required: true,
+    type: 'string',
+    minLength: 1,
+    maxLength: 50,
+  },
+  day: {
+    required: true,
+    type: 'string',
+    minLength: 1,
+    maxLength: 10,
+    validate: (value: string) => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].includes(value),
+    message: 'day must be one of: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday, Mon, Tue, Wed, Thu, Fri, Sat, Sun'
+  },
+  start_time: {
+    required: true,
+    type: 'string',
+    minLength: 1,
+    maxLength: 10,
+  },
+  end_time: {
+    required: true,
+    type: 'string',
+    minLength: 1,
+    maxLength: 10,
+  },
+};
+
+export const updateScheduleSchema = {
+  subject_id: {
+    required: false,
+    type: 'string',
+    minLength: 1,
+    maxLength: 50,
+  },
+  faculty_id: {
+    required: false,
+    type: 'string',
+    minLength: 1,
+    maxLength: 50,
+  },
+  room_id: {
+    required: false,
+    type: 'string',
+    minLength: 1,
+    maxLength: 50,
+  },
+  day: {
+    required: false,
+    type: 'string',
+    minLength: 1,
+    maxLength: 10,
+    validate: (value: string) => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].includes(value),
+    message: 'day must be one of: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday, Mon, Tue, Wed, Thu, Fri, Sat, Sun'
+  },
+  start_time: {
+    required: false,
+    type: 'string',
+    minLength: 1,
+    maxLength: 10,
+  },
+  end_time: {
+    required: false,
+    type: 'string',
+    minLength: 1,
+    maxLength: 10,
+  },
+};
